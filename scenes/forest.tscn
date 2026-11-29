@@ -1,0 +1,140 @@
+[gd_scene format=4 uid="uid://dvfs3f7gj347b"]
+
+[ext_resource type="TileSet" uid="uid://b24cvcb8uy13m" path="res://assets/new_tile_set_forest.tres" id="1_0afsd"]
+[ext_resource type="Texture2D" uid="uid://vvq2w82y7pu" path="res://assets/sprite.png" id="4_xr56k"]
+[ext_resource type="PackedScene" uid="uid://ctqhvsafguv4c" path="res://scenes/ui.tscn" id="5_xr56k"]
+[ext_resource type="Script" uid="uid://bc2t3rkmfkudr" path="res://script/player_list_ui.gd" id="6_0nboi"]
+[ext_resource type="PackedScene" uid="uid://dsq5p1dfrblk5" path="res://scenes/network_ui.tscn" id="6_i1yi8"]
+[ext_resource type="Script" uid="uid://da5qa0ldkmeql" path="res://script/chat_ui.gd" id="6_qm7rg"]
+[ext_resource type="PackedScene" uid="uid://d2lpoxcgjvmej" path="res://scenes/inventory.tscn" id="6_sek5r"]
+[ext_resource type="Theme" uid="uid://c1rgbwwads5pv" path="res://assets/new_theme_Labl.tres" id="7_0nboi"]
+[ext_resource type="Theme" uid="uid://dbyobk1tpysuy" path="res://assets/Buton_theme.tres" id="7_ercsu"]
+[ext_resource type="PackedScene" uid="uid://bbpjdn8tsrgiv" path="res://scenes/treeP.tscn" id="7_i1yi8"]
+[ext_resource type="FontFile" uid="uid://drp10mx3rqhhs" path="res://assets/ComicoroRu_0.ttf" id="10_j3csf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2k3dv"]
+atlas = ExtResource("4_xr56k")
+region = Rect2(49, 18, 30, 12)
+
+[node name="Forest" type="Node2D" unique_id=1805138018]
+
+[node name="ChatUI" type="CanvasLayer" parent="." unique_id=1048844990]
+layer = 10
+visible = false
+script = ExtResource("6_qm7rg")
+
+[node name="Panel" type="Panel" parent="ChatUI" unique_id=673095174]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -71.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme = ExtResource("7_0nboi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChatUI/Panel" unique_id=1877048578]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 68.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="ChatHistory" type="RichTextLabel" parent="ChatUI/Panel/VBoxContainer" unique_id=1443322211]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.61
+mouse_filter = 1
+
+[node name="ChatInput" type="LineEdit" parent="ChatUI/Panel/VBoxContainer" unique_id=328088366]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 1
+theme = ExtResource("7_0nboi")
+theme_override_fonts/font = ExtResource("10_j3csf")
+theme_override_font_sizes/font_size = 8
+placeholder_text = "Введите сообщение"
+
+[node name="SendButton" type="Button" parent="ChatUI/Panel/VBoxContainer" unique_id=484097612]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+mouse_filter = 1
+theme = ExtResource("7_ercsu")
+text = "Отправить"
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1144850792]
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAABAAAAAAAEAAAAAAACAAAAAAAEAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAAHAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAAEAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAAAAAUAAAAEAAAAAAAAAAYAAAAEAAAAAAAAAAcAAAAEAAAAAAABAAcAAAAEAAAAAAACAAcAAAAEAAAAAAADAAcAAAAEAAAAAAAEAAcAAAAEAAAAAAAFAAcAAAAEAAAAAAAGAAcAAAAEAAAAAAAHAAcAAAAEAAAAAAAIAAcAAAAEAAAAAAAJAAcAAAAEAAAAAAAKAAcAAAAEAAAAAAALAAcAAAAEAAAAAAAMAAcAAAAEAAAAAAANAAcAAAAEAAAAAAANAAYAAAAEAAAAAAANAAUAAAAEAAAAAAANAAQAAAAEAAAAAAANAAMAAAAEAAAAAAANAAIAAAAEAAAAAAANAAEAAAAEAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAABAAUAAAAEAAAAAAABAAYAAAAEAAAAAAACAAYAAAAEAAAAAAADAAYAAAAEAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAAEAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAEAAAAAAAIAAYAAAAEAAAAAAAJAAYAAAAEAAAAAAAKAAYAAAAEAAAAAAALAAYAAAAEAAAAAAAMAAYAAAAEAAAAAAAMAAUAAAAEAAAAAAAMAAQAAAAEAAAAAAAMAAMAAAAEAAAAAAAMAAIAAAAEAAAAAAAMAAEAAAAEAAAAAAALAAEAAAAEAAAAAAAKAAEAAAAEAAAAAAAJAAEAAAAEAAAAAAAIAAEAAAAEAAAAAAAHAAEAAAAEAAAAAAAGAAEAAAAEAAAAAAAFAAEAAAAEAAAAAAAEAAEAAAAEAAAAAAADAAEAAAAEAAAAAAACAAEAAAAEAAAAAAACAAMAAAAEAAAAAAACAAQAAAAEAAAAAAACAAUAAAAEAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAEAAAAAAAFAAUAAAAEAAAAAAAGAAUAAAAEAAAAAAAHAAUAAAAEAAAAAAAIAAUAAAAEAAAAAAAJAAUAAAAEAAAAAAAKAAUAAAAEAAAAAAAKAAQAAAAEAAAAAAALAAQAAAAEAAAAAAALAAMAAAAEAAAAAAALAAIAAAAEAAAAAAAKAAIAAAAEAAAAAAAJAAIAAAAEAAAAAAAIAAIAAAAEAAAAAAAHAAIAAAAEAAAAAAAGAAIAAAAEAAAAAAAFAAIAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAQAAAAEAAAAAAAGAAMAAAAEAAAAAAAHAAMAAAAEAAAAAAAIAAMAAAAEAAAAAAAJAAMAAAAEAAAAAAAKAAMAAAAEAAAAAAAJAAQAAAAEAAAAAAAIAAQAAAAEAAAAAAAHAAQAAAAEAAAAAAAFAAMAAAAEAAAAAAADAAIAAAAEAAAAAAALAAUAAAAEAAAAAAACAAIAAAAEAAAAAAA=")
+tile_set = ExtResource("1_0afsd")
+
+[node name="Plants" type="TileMapLayer" parent="." unique_id=1519937628]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAEAAQAAAABAAEAAAADAAIAAAAAAAIAAAAEAAYAAAADAAAAAAALAAYAAAABAAAAAAAHAAUAAAABAAIAAAAMAAMAAAABAAIAAAACAAQAAAABAAIAAAAHAAIAAAABAAIAAAAFAAUAAAAAAAAAAAAMAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAALAAUAAAABAAIAAAAGAAIAAQAAAAAAAgAJAAYAAQAAAAAAAgAKAAIAAQAAAAAAAgACAAYAAQAAAAAAAgAGAAQAAQAAAAAAAgAIAAQAAgAAAAAAAQA=")
+tile_set = ExtResource("1_0afsd")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1392630267]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAABAAAAAAACAAAAAAABAAEAAAACAAAAAAAAAAEAAAACAAAAAAAAAAIAAAACAAAAAAAAAAMAAAACAAAAAAAAAAQAAAACAAAAAAAAAAUAAAACAAAAAAAAAAYAAAACAAAAAAAAAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAcAAAACAAAAAAAMAAcAAAACAAAAAAANAAcAAAACAAAAAAANAAYAAAACAAAAAAANAAUAAAACAAAAAAANAAQAAAACAAAAAAANAAMAAAACAAAAAAANAAIAAAACAAAAAAANAAEAAAACAAAAAAANAAAAAAACAAAAAAAMAAAAAAACAAAAAAALAAAAAAACAAAAAAAKAAAAAAACAAAAAAAJAAAAAAACAAAAAAAIAAAAAAACAAAAAAAHAAAAAAACAAAAAAAGAAAAAAACAAAAAAAFAAAAAAACAAAAAAAEAAAAAAACAAAAAAADAAAAAAACAAAAAAACAAAAAAACAAAAAAAMAAEAAAACAAAAAAAMAAYAAAACAAAAAAABAAYAAAACAAAAAAABAAUAAAACAAAAAAABAAQAAAACAAAAAAABAAMAAAACAAAAAAABAAIAAAACAAAAAAAMAAIAAAACAAAAAAAMAAUAAAACAAAAAAAKAAYAAAACAAAAAAAJAAYAAQAAAAAAAgAIAAYAAAACAAAAAAAHAAYAAAACAAAAAAAGAAYAAAACAAAAAAAFAAYAAAACAAAAAAADAAYAAAACAAAAAAACAAYAAAACAAAAAAACAAEAAAACAAAAAAADAAEAAAACAAAAAAAEAAEAAAACAAAAAAAFAAEAAAACAAAAAAAGAAEAAAACAAAAAAAHAAEAAAACAAAAAAAIAAEAAAACAAAAAAAJAAEAAAACAAAAAAAKAAEAAAACAAAAAAALAAEAAAACAAAAAAALAAIAAAACAAAAAAACAAIAAAACAAAAAAAEAAQAAQAAAAAAAgAJAAIAAQAAAAAAAgAFAAIAAQAAAAAAAgACAAMAAQAAAAAAAgACAAUAAQAAAAAAAgAKAAQAAQAAAAAAAgAMAAMAAQAAAAAAAgA=")
+tile_set = ExtResource("1_0afsd")
+
+[node name="UI" parent="." unique_id=375305533 instance=ExtResource("5_xr56k")]
+visible = false
+mushroom_texture = SubResource("AtlasTexture_2k3dv")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=232109420]
+position = Vector2(0, 1)
+color = Color(0, 0.29938897, 0.50570863, 1)
+
+[node name="Inventory" parent="." unique_id=1201899647 instance=ExtResource("6_sek5r")]
+
+[node name="treeP" parent="." unique_id=2103809822 instance=ExtResource("7_i1yi8")]
+position = Vector2(138, 55)
+
+[node name="treeP2" parent="." unique_id=282142977 instance=ExtResource("7_i1yi8")]
+position = Vector2(139, 89)
+
+[node name="treeP3" parent="." unique_id=1274981562 instance=ExtResource("7_i1yi8")]
+position = Vector2(99, 91)
+
+[node name="treeP4" parent="." unique_id=536389423 instance=ExtResource("7_i1yi8")]
+position = Vector2(123, 77)
+
+[node name="treeP5" parent="." unique_id=967071820 instance=ExtResource("7_i1yi8")]
+position = Vector2(53, 71)
+
+[node name="treeP6" parent="." unique_id=1361426412 instance=ExtResource("7_i1yi8")]
+position = Vector2(174, 90)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2016132775]
+_spawnable_scenes = PackedStringArray("uid://dnjgoicq1i5hd")
+spawn_path = NodePath("..")
+
+[node name="PlayerListUI" type="CanvasLayer" parent="." unique_id=237284434]
+script = ExtResource("6_0nboi")
+
+[node name="Panel" type="Panel" parent="PlayerListUI" unique_id=2085509383]
+offset_left = 157.0
+offset_top = 85.0
+offset_right = 224.0
+offset_bottom = 128.0
+theme = ExtResource("7_ercsu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerListUI/Panel" unique_id=2105689151]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 63.0
+offset_bottom = 41.0
+
+[node name="Label" type="Label" parent="PlayerListUI/Panel/VBoxContainer" unique_id=1568700304]
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.3
+theme = ExtResource("7_0nboi")
+theme_override_font_sizes/font_size = 8
+text = "Список игроков:"
+
+[node name="PlayerList" type="VBoxContainer" parent="PlayerListUI/Panel/VBoxContainer" unique_id=602528873]
+layout_mode = 2
+
+[node name="NetworkUI" parent="." unique_id=238386855 instance=ExtResource("6_i1yi8")]

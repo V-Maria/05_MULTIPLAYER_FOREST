@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dsq5p1dfrblk5"]
+
+[ext_resource type="Script" uid="uid://bhdskhlxglggt" path="res://script/network_ui.gd" id="1_g4wvt"]
+[ext_resource type="PackedScene" uid="uid://dnjgoicq1i5hd" path="res://scenes/player.tscn" id="2_fy4kr"]
+[ext_resource type="Texture2D" uid="uid://c5qto10pwmhpj" path="res://assets/sprite1.png" id="2_g4wvt"]
+[ext_resource type="FontFile" uid="uid://drp10mx3rqhhs" path="res://assets/ComicoroRu_0.ttf" id="3_fy4kr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b6u5"]
+atlas = ExtResource("2_g4wvt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16vmr"]
+texture = SubResource("AtlasTexture_6b6u5")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvy0b"]
+atlas = ExtResource("2_g4wvt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8bkq3"]
+texture = SubResource("AtlasTexture_bvy0b")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvavf"]
+atlas = ExtResource("2_g4wvt")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3b13"]
+texture = SubResource("AtlasTexture_uvavf")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70xkr"]
+atlas = ExtResource("2_g4wvt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r76xb"]
+texture = SubResource("AtlasTexture_70xkr")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vge2"]
+atlas = ExtResource("2_g4wvt")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rnjyy"]
+texture = SubResource("AtlasTexture_4vge2")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="Theme" id="Theme_cdvjf"]
+default_font = ExtResource("3_fy4kr")
+ButtonMenu/base_type = &"Button"
+ButtonMenu/styles/focus = SubResource("StyleBoxTexture_16vmr")
+ButtonMenu/styles/hover = SubResource("StyleBoxTexture_8bkq3")
+ButtonMenu/styles/normal = SubResource("StyleBoxTexture_k3b13")
+LineEditMenu/base_type = &"LineEdit"
+LineEditMenu/styles/focus = SubResource("StyleBoxTexture_r76xb")
+LineEditMenu/styles/normal = SubResource("StyleBoxTexture_rnjyy")
+
+[sub_resource type="Theme" id="Theme_b7mdu"]
+
+[node name="NetworkUI" type="CanvasLayer" unique_id=238386855 node_paths=PackedStringArray("name_input", "network_layer", "ip_input")]
+script = ExtResource("1_g4wvt")
+name_input = NodePath("Menu/NameInput")
+player_scene = ExtResource("2_fy4kr")
+network_layer = NodePath(".")
+ip_input = NodePath("Menu/IPInput")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=310303149]
+offset_right = 226.0
+offset_bottom = 131.0
+mouse_filter = 2
+color = Color(0, 0.08517303, 0.085173, 0.70980394)
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1951169706]
+offset_left = 68.0
+offset_top = 18.0
+offset_right = 152.0
+offset_bottom = 126.0
+theme = SubResource("Theme_cdvjf")
+
+[node name="NameInput" type="LineEdit" parent="Menu" unique_id=1119992044]
+layout_mode = 2
+theme = SubResource("Theme_b7mdu")
+theme_type_variation = &"LineEditMenu"
+placeholder_text = "Name"
+alignment = 1
+
+[node name="HostBtn" type="Button" parent="Menu" unique_id=1320238239]
+layout_mode = 2
+theme_type_variation = &"ButtonMenu"
+text = "Host"
+
+[node name="JoinBtn" type="Button" parent="Menu" unique_id=1368612135]
+layout_mode = 2
+theme_type_variation = &"ButtonMenu"
+text = "Join"
+
+[node name="IPInput" type="LineEdit" parent="Menu" unique_id=566116528]
+layout_mode = 2
+theme_type_variation = &"LineEditMenu"
+placeholder_text = "127.0.0.1"
+alignment = 1
+
+[connection signal="pressed" from="Menu/HostBtn" to="." method="_on_host_btn_pressed"]
+[connection signal="pressed" from="Menu/JoinBtn" to="." method="_on_join_btn_pressed"]

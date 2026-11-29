@@ -1,0 +1,57 @@
+[gd_resource type="Theme" format=3 uid="uid://dbyobk1tpysuy"]
+
+[ext_resource type="FontFile" uid="uid://drp10mx3rqhhs" path="res://assets/ComicoroRu_0.ttf" id="1_bifhs"]
+[ext_resource type="Texture2D" uid="uid://c5qto10pwmhpj" path="res://assets/sprite1.png" id="1_vr8ei"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cf55d"]
+atlas = ExtResource("1_vr8ei")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dabdc"]
+texture = SubResource("AtlasTexture_cf55d")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyn53"]
+atlas = ExtResource("1_vr8ei")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_di0nb"]
+texture = SubResource("AtlasTexture_pyn53")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1j6r"]
+atlas = ExtResource("1_vr8ei")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uwbj1"]
+texture = SubResource("AtlasTexture_i1j6r")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dabdc"]
+atlas = ExtResource("1_vr8ei")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3csf"]
+texture = SubResource("AtlasTexture_dabdc")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[resource]
+default_font_size = 0
+Button/font_sizes/font_size = 8
+Button/fonts/font = ExtResource("1_bifhs")
+Button/styles/disabled = SubResource("StyleBoxTexture_dabdc")
+Button/styles/hover = SubResource("StyleBoxTexture_di0nb")
+Button/styles/normal = SubResource("StyleBoxTexture_uwbj1")
+Panel/styles/panel = SubResource("StyleBoxTexture_j3csf")

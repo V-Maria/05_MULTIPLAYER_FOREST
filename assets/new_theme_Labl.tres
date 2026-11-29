@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3 uid="uid://c1rgbwwads5pv"]
+
+[ext_resource type="FontFile" uid="uid://drp10mx3rqhhs" path="res://assets/ComicoroRu_0.ttf" id="1_n0gnp"]
+[ext_resource type="Texture2D" uid="uid://c5qto10pwmhpj" path="res://assets/sprite1.png" id="2_jv453"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_di0nb"]
+atlas = ExtResource("2_jv453")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cf55d"]
+texture = SubResource("AtlasTexture_di0nb")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dabdc"]
+atlas = ExtResource("2_jv453")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3csf"]
+texture = SubResource("AtlasTexture_dabdc")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[resource]
+default_font = ExtResource("1_n0gnp")
+Label/font_sizes/font_size = 8
+Label/fonts/font = ExtResource("1_n0gnp")
+LineEdit/styles/focus = SubResource("StyleBoxTexture_cf55d")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_j3csf")
